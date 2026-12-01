@@ -9,10 +9,6 @@
 │ Description:  Play battleships against another player or robot.           |
 | Board is created by nested lists in list.                                 |
 └───────────────────────────────────────────────────────────────────────────┘
-to do list:
--put choosing ships in its own function
--check returns
--challenges
 """
 import random
 import time
@@ -40,8 +36,6 @@ def init_board():
     """
     turns board blank
                     
-    Args:
-        none
     Returns:
         blank board                   
     """
@@ -161,16 +155,14 @@ def setup(p_one_spots, p_two_spots, robot):
     Args:
         p_one_spots(lst): spots of the first player
         p_two_spots(lst): spots of the second player or robot
-        robot(boolean): if robot or not
-    Returns:
-        none              
+        robot(boolean): if robot or not           
     """
     for i in range(4):
         get_player_move(p_one_spots, "🚢", "pick")
     print_board(p_one_spots)
     
     time.sleep(2)
-    os.system("cls")
+    os.system("cls" if os.name == "nt" else "clear")
     if robot:
         print("robot choosing spots...")
         time.sleep(2)
@@ -191,7 +183,7 @@ def setup(p_one_spots, p_two_spots, robot):
         print_board(p_two_spots)
     
         time.sleep(2)
-        os.system("cls")
+        os.system("cls" if os.name == "nt" else "clear")
 
 
 def gameplay(p_one_play, p_two_play, p_one_spots, p_two_spots, p_one, p_two, p_one_hits, p_two_hits, against_player):
@@ -207,9 +199,7 @@ def gameplay(p_one_play, p_two_play, p_one_spots, p_two_spots, p_one, p_two, p_o
         p_two(str): name of player
         p_one_hits(int): hits of the first player
         p_two_hits(int): hits of the second player
-        against_player(Boolean): true for if agaisnt a player, false if against a robot    
-    Returns:
-        none                  
+        against_player(Boolean): true for if agaisnt a player, false if against a robot                
     """
     while True:
         p_one_hits = take_shot(p_one_play, p_two_spots, p_one, p_one_hits, "player")
@@ -240,9 +230,7 @@ def two_player(player_one_spots, player_two_spots, player_one_play, player_two_p
         player_one_spots(lst): ships of first player
         player_two_spots(lst): ships of the second player
         player_one_play(lst): display board of first player
-        player_two_play(lst): display board of second player
-    Returns:
-        none              
+        player_two_play(lst): display board of second player         
     """
     setup(player_one_spots, player_two_spots, False)
 
@@ -261,9 +249,7 @@ def robot_player(player_one_spots, robot_spots, player_one_play, robot_play):
         player_one_spots(lst): ships of first player
         robot_spots(lst): ships of the robot
         player_one_play(lst): display board of first player
-        robot_play(lst): display board of robot
-    Returns:
-        none              
+        robot_play(lst): display board of robot         
     """
     setup(player_one_spots, robot_spots, True)
 
@@ -285,7 +271,7 @@ def main():
         1) 2 player battleships
         2) battleship against a robot
         3) quit
-        response:  """)
+        response:  """).strip()
         
         if play == "1":
             player_one_spots = init_board()
@@ -300,7 +286,7 @@ def main():
             robot_play = init_board()
             robot_player(player_one_spots, robot_spots, player_one_play, robot_play)
         elif play == "3":
-            exit()
+            break
         else:
             print('Invalid')
 
