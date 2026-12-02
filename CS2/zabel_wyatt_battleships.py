@@ -13,7 +13,7 @@
 import random
 import time
 import os
-
+from playsound import playsound
 
 def print_board(board):
     """
@@ -122,8 +122,10 @@ def take_shot(play, spots, player, hits, bot_or_player):
         play[row][col] = "💥"
         hits += 1
         print(f"{player} got a hit!")
+        playsound("freesound_community-accidentally-punching-the-floor-99814.mp3")
     else:
         print(f"{player} missed!")
+        playsound("universfield-water- splash-229315.mp3")
         play[row][col] = "🌊"
 
     print(f"{player} shots:")
@@ -205,12 +207,14 @@ def gameplay(p_one_play, p_two_play, p_one_spots, p_two_spots, p_one, p_two, p_o
         p_one_hits = take_shot(p_one_play, p_two_spots, p_one, p_one_hits, "player")
 
         if winner(p_one, p_one_hits):
+            playsound("cryptologymedia-blow- up-155393.mp3")
             break
 
         if against_player:
             p_two_hits = take_shot(p_two_play, p_one_spots, p_two, p_two_hits, "player")
 
             if winner(p_two, p_two_hits):
+                playsound("cryptologymedia-blow- up-155393.mp3")
                 break
         else:
             p_two_hits = take_shot(p_two_play, p_one_spots, p_two, p_two_hits, "bot")
@@ -218,6 +222,7 @@ def gameplay(p_one_play, p_two_play, p_one_spots, p_two_spots, p_one, p_two, p_o
             print_board(p_two_play)
                 
             if winner(p_two, p_two_hits):
+                playsound("cryptologymedia-blow- up-155393.mp3")
                 break
     return
 
@@ -274,17 +279,17 @@ def main():
         response:  """).strip()
         
         if play == "1":
-            player_one_spots = init_board()
-            player_two_spots = init_board()
-            player_one_play = init_board()
-            player_two_play = init_board()
-            two_player(player_one_spots, player_two_spots, player_one_play, player_two_play)
+            player_one_spots = init_board()     # Sets board to blank
+            player_two_spots = init_board()     # Sets board to blank
+            player_one_play = init_board()      # Sets board to blank
+            player_two_play = init_board()      # Sets board to blank
+            two_player(player_one_spots, player_two_spots, player_one_play, player_two_play)        #call two player function using player one and player 2 boards
         elif play == "2":
-            player_one_spots = init_board()
-            robot_spots = init_board()
-            player_one_play = init_board()
-            robot_play = init_board()
-            robot_player(player_one_spots, robot_spots, player_one_play, robot_play)
+            player_one_spots = init_board()     # Sets board to blank
+            robot_spots = init_board()          # Sets board to blank
+            player_one_play = init_board()      # Sets board to blank
+            robot_play = init_board()           # Sets board to blank
+            robot_player(player_one_spots, robot_spots, player_one_play, robot_play)        #call robot player function using player one and robot boards
         elif play == "3":
             break
         else:
