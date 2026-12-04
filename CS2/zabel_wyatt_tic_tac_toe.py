@@ -1,4 +1,4 @@
-""""
+"""
 ┌───────────────────────────────────────────────────────────────────────────┐
 │                               Tic Tac Toe                                 |
 ├───────────────────────────────────────────────────────────────────────────┤
@@ -6,7 +6,7 @@
 | Course: CS2                                                               |
 │ Log: Finished project (1.0)                                               |
 | Bugs: N/K                                                                 │
-│ Description:  Play Tic Tac Toe agqainst another player or robot.          |
+│ Description:  Play Tic Tac Toe against another player or robot.           |
 |Board is created by nested lists in list and winner is checked by cycling  |
 |through list.                                                              |
 └───────────────────────────────────────────────────────────────────────────┘
@@ -18,9 +18,7 @@ def print_board(board):
     prints tic tac toe board
                     
     Args:
-        board (list): list that makes up spots on tic tac toe board
-    Returns:
-        print: board in format of tic tac toe board                   
+        board (list): list that makes up spots on tic tac toe board              
     """
     print(f"""
         {" |  ".join(board[0])}
@@ -32,12 +30,12 @@ def print_board(board):
 
 def get_integer(row_or_column):
     """
-    gets number for column and row
+    gets integer for column and row
                         
     Args:
         row_or_column(str): inputed string of row or column 
     Returns:
-        num(int): row or column in terms of index                   
+        num(int): row or column number -1 to fit in index format                   
         """
     while True:
         try:
@@ -53,7 +51,7 @@ def get_integer(row_or_column):
 
 def get_player_move(board, x_or_o):
     """
-    gets number for column and row
+    gets row and column
                             
     Args:
         board(list): list that makes up spots on tic tac toe board
@@ -77,17 +75,14 @@ def get_player_move(board, x_or_o):
 
 def winner(board):
     """
-    gets number for column and row
+    decides if there is a winner and who
                                 
     Args:
         board(list): list that makes up spots on tic tac toe board   
     Returns:
-        True: if there is a winner
-        False: if there is no winner
-        None: if no player wins
-        player_winner(str): "X" or "O" which wins             
+        Tuple(boolean, str/none): if there is winner or not and who won or no one             
     """
-    if board[0][0] == board[1][1] == board[2][2] and board[0][0] != " ":        # if 3 diagnal and not space
+    if board[0][0] == board[1][1] == board[2][2] and board[0][0] != " ":        # if 3 diagonal and not space
         return True, board[0][0]
     elif board[0][2] == board[1][1] == board[2][0] and board[0][2] != " ":      #if other way across
         return True, board[0][2]
@@ -105,10 +100,7 @@ def two_player(board):
     Plays 2 person tic tac toe
                                 
     Args:
-        board(list): list that makes up spots on tic tac toe board  
-    Returns:
-        prints congrats to winning player
-        return: ends function                  
+        board(list): list that makes up spots on tic tac toe board                  
     """
     turns = 0
 
@@ -139,10 +131,7 @@ def robot_player(board):
     Plays tic tac toe against a robot
                                 
     Args:
-        board(list): list that makes up spots on tic tac toe board  
-    Returns:
-        prints congrats to winning player
-        return: ends function                  
+        board(list): list that makes up spots on tic tac toe board                 
     """
     turns = 0
     
@@ -178,22 +167,22 @@ def main():
     """
     menu for what user would like to do
     """
-    while True:
+    while True:                                                                 #while true loop
         play = input("""would you like to play:
         1) 2 player tic tac toe
         2) tic tac toe against a robot
         3) quit
-        response:  """).lower()
+        response:  """).strip()                                                 #option to play. Stripped spaces
         
-        if play == "1":
+        if play == "1":                                                         #if user choose option 1
             board = [[" "," "," "], [" "," "," "], [" "," "," "]]               #set to blank before playing
-            two_player(board)
-        elif play == "2":
+            two_player(board)                                                   #run against other player
+        elif play == "2":                                                       #if user choose option 2
             board = [[" "," "," "], [" "," "," "], [" "," "," "]]               #set to blank before playing
-            robot_player(board)
-        elif play == "3":
-            exit()
-        else:
-            print('Invalid')
+            robot_player(board)                                                 #run against robot
+        elif play == "3":                                                       #if user choose option 3
+            break                                                               #end loop and therefore function
+        else:                                                                   #if did not choose option
+            print('Invalid')                                                    #display
 
 main()
