@@ -55,7 +55,7 @@ def get_integer(row_or_column):
         try:
             num = int(input(f"Enter {row_or_column}: "))
             
-            if num not in [1, 2, 3, 4, 5]:
+            if num not in [1, 2, 3, 4, 5]:                                                          #if the number is not 1-5, the amount of rows and columns
                 print("Choose a number 1 to 5")
                 continue
             return num - 1
@@ -103,12 +103,12 @@ def take_shot(play, spots, player, hits, bot_or_player):
     Returns:
         hits(int): number of time player has hit an enemy ship                  
     """
-    downloads = r"C:\Users\wzabel29\Downloads"
+    downloads = r"C:\Users\wzabel29\Downloads"                                                        #downloads is equal to my downloads
     print(f"{player}, choose where to hit")
 
     if bot_or_player == "player":
         row, col = get_player_move(play, "🌊", "hit")
-    else:
+    else:                                                                                             #if bot, randomly assign columns and rows
         while True:
             row = random.randint(0, 4)
             col = random.randint(0, 4)
