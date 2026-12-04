@@ -103,7 +103,6 @@ def take_shot(play, spots, player, hits, bot_or_player):
     Returns:
         hits(int): number of time player has hit an enemy ship                  
     """
-    downloads = r"C:\Users\wzabel29\Downloads"                                                        #downloads is equal to my downloads
     print(f"{player}, choose where to hit")
 
     if bot_or_player == "player":
@@ -123,10 +122,10 @@ def take_shot(play, spots, player, hits, bot_or_player):
         play[row][col] = "💥"
         hits += 1
         print(f"{player} got a hit!")
-        playsound(os.path.join(downloads, "freesound_community-accidentally-punching-the-floor-99814.mp3"))
+        playsound("freesound_community-accidentally-punching-the-floor-99814.mp3")
     else:
         print(f"{player} missed!")
-        playsound(os.path.join(downloads, "universfield-water-splash-229315.mp3"))
+        playsound("universfield-water-splash-229315.mp3")
         play[row][col] = "🌊"
 
     print(f"{player} shots:")
@@ -204,19 +203,18 @@ def gameplay(p_one_play, p_two_play, p_one_spots, p_two_spots, p_one, p_two, p_o
         p_two_hits(int): hits of the second player
         against_player(Boolean): true for if against a player, false if against a robot                
     """
-    downloads = r"C:\Users\wzabel29\Downloads"
     while True:
         p_one_hits = take_shot(p_one_play, p_two_spots, p_one, p_one_hits, "player")
 
         if winner(p_one, p_one_hits):
-            playsound(os.path.join(downloads, "cryptologymedia-blow-up-155393.mp3"))
+            playsound("cryptologymedia-blow-up-155393.mp3")
             break
 
         if against_player:
             p_two_hits = take_shot(p_two_play, p_one_spots, p_two, p_two_hits, "player")
 
             if winner(p_two, p_two_hits):
-                playsound(os.path.join(downloads, "cryptologymedia-blow-up-155393.mp3"))
+                playsound("cryptologymedia-blow-up-155393.mp3")
                 break
         else:
             p_two_hits = take_shot(p_two_play, p_one_spots, p_two, p_two_hits, "bot")
@@ -224,7 +222,7 @@ def gameplay(p_one_play, p_two_play, p_one_spots, p_two_spots, p_one, p_two, p_o
             print_board(p_two_play)
                 
             if winner(p_two, p_two_hits):
-                playsound(os.path.join(downloads, "cryptologymedia-blow-up-155393.mp3"))
+                playsound("cryptologymedia-blow-up-155393.mp3")
                 break
     return
 
