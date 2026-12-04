@@ -7,7 +7,7 @@
 │ Log: Finished project (1.0)                                               |
 | Bugs: N/K                                                                 │
 │ Description:  Play battleships against another player or robot.           |
-| Board is created by nested lists in list.                                 |
+| The board is created by nested lists in a list.                           |
 └───────────────────────────────────────────────────────────────────────────┘
 """
 import random
@@ -47,9 +47,9 @@ def get_integer(row_or_column):
     gets number for column and row
                         
     Args:
-        row_or_column(str): inputed string of row or column 
+        row_or_column(str): inputted string of row or column 
     Returns:
-        num(int): row or column in terms of index                   
+        num(int): row or column -1, so it fits into indexes                 
         """
     while True:
         try:
@@ -59,7 +59,7 @@ def get_integer(row_or_column):
                 print("Choose a number 1 to 5")
                 continue
             return num - 1
-        except ValueError:
+        except ValueError:  
             print("Enter a number from 1-5")
 
 
@@ -82,7 +82,7 @@ def get_player_move(board, symbol, hit_or_pick):
         col = get_integer("column")
         row = get_integer("row")
     
-        if board[row][col] != "🟦":                                              #only take space if its blank
+        if board[row][col] != "🟦":                                                                 #only take space if its blank
             print("That space is taken. Choose another!")
             continue
 
@@ -136,7 +136,7 @@ def take_shot(play, spots, player, hits, bot_or_player):
 
 def winner(player, hits):
     """
-    if the player has hist four ships and won
+    if the player has hit four ships and won
                         
     Args:
         player(str): name of player
@@ -202,21 +202,21 @@ def gameplay(p_one_play, p_two_play, p_one_spots, p_two_spots, p_one, p_two, p_o
         p_two(str): name of player
         p_one_hits(int): hits of the first player
         p_two_hits(int): hits of the second player
-        against_player(Boolean): true for if agaisnt a player, false if against a robot                
+        against_player(Boolean): true for if against a player, false if against a robot                
     """
     downloads = r"C:\Users\wzabel29\Downloads"
     while True:
         p_one_hits = take_shot(p_one_play, p_two_spots, p_one, p_one_hits, "player")
 
         if winner(p_one, p_one_hits):
-            playsound(os.path.join(downloads, "cryptologymedia-blow- up-155393.mp3"))
+            playsound(os.path.join(downloads, "cryptologymedia-blow-up-155393.mp3"))
             break
 
         if against_player:
             p_two_hits = take_shot(p_two_play, p_one_spots, p_two, p_two_hits, "player")
 
             if winner(p_two, p_two_hits):
-                playsound(os.path.join(downloads, "cryptologymedia-blow- up-155393.mp3"))
+                playsound(os.path.join(downloads, "cryptologymedia-blow-up-155393.mp3"))
                 break
         else:
             p_two_hits = take_shot(p_two_play, p_one_spots, p_two, p_two_hits, "bot")
@@ -224,7 +224,7 @@ def gameplay(p_one_play, p_two_play, p_one_spots, p_two_spots, p_one, p_two, p_o
             print_board(p_two_play)
                 
             if winner(p_two, p_two_hits):
-                playsound(os.path.join(downloads, "cryptologymedia-blow- up-155393.mp3"))
+                playsound(os.path.join(downloads, "cryptologymedia-blow-up-155393.mp3"))
                 break
     return
 
@@ -281,17 +281,17 @@ def main():
         response:  """).strip()
         
         if play == "1":
-            player_one_spots = init_board()     # Sets board to blank
-            player_two_spots = init_board()     # Sets board to blank
-            player_one_play = init_board()      # Sets board to blank
-            player_two_play = init_board()      # Sets board to blank
+            player_one_spots = init_board()                                                         # Sets board to blank
+            player_two_spots = init_board()                                                         # Sets board to blank
+            player_one_play = init_board()                                                          # Sets board to blank
+            player_two_play = init_board()                                                          # Sets board to blank
             two_player(player_one_spots, player_two_spots, player_one_play, player_two_play)        #call two player function using player one and player 2 boards
         elif play == "2":
-            player_one_spots = init_board()     # Sets board to blank
-            robot_spots = init_board()          # Sets board to blank
-            player_one_play = init_board()      # Sets board to blank
-            robot_play = init_board()           # Sets board to blank
-            robot_player(player_one_spots, robot_spots, player_one_play, robot_play)        #call robot player function using player one and robot boards
+            player_one_spots = init_board()                                                         # Sets board to blank
+            robot_spots = init_board()                                                              # Sets board to blank
+            player_one_play = init_board()                                                          # Sets board to blank
+            robot_play = init_board()                                                               # Sets board to blank
+            robot_player(player_one_spots, robot_spots, player_one_play, robot_play)                #call robot player function using player one and robot boards
         elif play == "3":
             break
         else:
