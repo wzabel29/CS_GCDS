@@ -126,7 +126,7 @@ def take_shot(play, spots, player, hits, bot_or_player):
         playsound(os.path.join(downloads, "freesound_community-accidentally-punching-the-floor-99814.mp3"))
     else:
         print(f"{player} missed!")
-        playsound(os.path.join(downloads, "universfield-water- splash-229315.mp3"))
+        playsound(os.path.join(downloads, "universfield-water-splash-229315.mp3"))
         play[row][col] = "🌊"
 
     print(f"{player} shots:")
