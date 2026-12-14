@@ -57,7 +57,13 @@ def get_size(length, height, thickness):
 
 def get_zone(zipcode):
     """
-    gets user starts and end zip code and checks if in correct format
+    assigns distance value to zipcode
+
+    Args:
+        zipcode (int): user zipcode
+
+    Returns:
+        int or none: numbers corresponding to zipcode area or if zopecode is not in range
     """
     if 1 <= zipcode <= 6999:
         return 1
@@ -73,7 +79,6 @@ def get_zone(zipcode):
         return 6
     return None
     
-
 
 def get_distance(start, end):
     """
@@ -96,6 +101,16 @@ def get_distance(start, end):
 
 
 def get_price(mailing_data):
+    """
+    runs functions and gets price of mail using mailing data
+    
+    Args:
+        mailing_data (list): length, height, thickness, start, end
+    
+    Returns:
+        price (int): price using mailing data
+    
+    """
     length, height, thickness, start_zip, end_zip = get_data(mailing_data)
 
     size = get_size(length, height, thickness)
@@ -119,28 +134,32 @@ def get_price(mailing_data):
 
     return price
 
-def main():
-    for i in range(5):
-        while True:
-            mailing_data = input("Enter data: ").replace(",", " ").split()
 
-            if len(mailing_data) != 5:
+def main():
+    """
+    asks for 5 inputs of mailing data and gives price
+    """
+    for i in range(5):                                                              #for 5 inputs
+        while True:
+            mailing_data = input("Enter data: ").replace(",", " ").split()          #asks for mailing data and turns into list
+
+            if len(mailing_data) != 5:                                              #if dont have 5 pieces of data
                 print("Please enter all information.")
                 continue
 
-            try:
+            try:                                                                    #tries to get price
                 price = get_price(mailing_data)
                 break
-            except ValueError:
+            except ValueError:                                                      #if errors
                 print("Invalid input.")
 
-        if price is None:
-            print("UNMAILABLE")
-        else:
-            formatted_price = f"{price:.2f}"
-            if price < 1:
-                formatted_price = formatted_price.lstrip("0")
-            print(formatted_price)
+        if price is None:                                                           #if unmailable
+            print("UNMAILABLE")                                                 
+        else:                                                                       #if mailable
+            formatted_price = f"{price:.2f}"                                        #converts to string with 2 decimals
+            if price < 1:                                                           #if price is less than one
+                formatted_price = formatted_price.lstrip("0")                       #take away 0 infront if decimal
+            print(formatted_price)                                                  #display
 
 
 main()
