@@ -1,3 +1,15 @@
+"""
+┌───────────────────────────────────────────────────────────────────────────┐
+│                                Postoffice                                 |
+├───────────────────────────────────────────────────────────────────────────┤
+│ Name: Wyatt Zabel                                                         │
+| Course: CS2                                                               |
+│ Log: Finished project (1.0)                                               |
+| Bugs: N/K                                                                 │
+│ Description:  Takes in dimensiosn and zip codes for mailing 5 times       |
+| Gives price of package that user wants to send or says is unmailable.     |
+└───────────────────────────────────────────────────────────────────────────┘
+"""
 def get_data(mailing_data):
     """
     Gets all forms of mailing data
