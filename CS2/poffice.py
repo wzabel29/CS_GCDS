@@ -10,6 +10,7 @@
 | Gives price of package that user wants to send or says is unmailable.     |
 └───────────────────────────────────────────────────────────────────────────┘
 """
+
 def get_data(mailing_data):
     """
     Gets all forms of mailing data
